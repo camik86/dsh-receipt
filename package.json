@@ -1,0 +1,59 @@
+{
+  "name": "dsh-receipt",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "会话小票：追踪模型与子代理的 Token 用量，并按本机单价估算费用。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "ledger.js",
+    "fold.js",
+    "icon.svg",
+    "locale/*.json",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/camik86/dsh-receipt.git"
+  },
+  "homepage": "https://github.com/camik86/dsh-receipt#readme",
+  "bugs": {
+    "url": "https://github.com/camik86/dsh-receipt/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "receipt",
+    "usage",
+    "tokens",
+    "cost",
+    "subagent",
+    "pricing"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test account.test.mjs feed-cache.test.mjs fold.test.mjs"
+  }
+}

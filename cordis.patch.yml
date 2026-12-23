@@ -1,0 +1,4 @@
+- insert:
+    - id: local-receipt
+      name: dsh-receipt
+      config: {}
