@@ -1,6 +1,7 @@
 {
   "name": "dsh-receipt",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "private": true,
   "type": "module",
   "description": "会话小票：追踪模型与子代理的 Token 用量，并按本机单价估算费用。",
   "exports": {
@@ -54,6 +55,6 @@
   ],
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test account.test.mjs feed-cache.test.mjs fold.test.mjs"
+    "test": "node --test account.test.mjs feed-cache.test.mjs fold.test.mjs release.test.mjs"
   }
 }

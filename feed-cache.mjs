@@ -23,6 +23,13 @@ export function createFeedCache(limit = 64) {
   }
 }
 
+/** Clear an in-flight flag after its subscription was cancelled; keep the last snapshot. */
+export function settleCancelledFeed(snapshot) {
+  return snapshot?.busy || snapshot?.progress != null
+    ? { ...snapshot, busy: false, progress: null }
+    : snapshot
+}
+
 export function needsFeedRefresh(snapshot, now, maxAge = 20_000) {
   return !snapshot?.data || snapshot.error === true || !Number.isFinite(snapshot.data.at)
     || now - snapshot.data.at > maxAge

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createFeedCache, needsFeedRefresh } from './feed-cache.mjs'
+import { createFeedCache, needsFeedRefresh, settleCancelledFeed } from './feed-cache.mjs'
 
 test('reuses a recently visited session snapshot and refreshes LRU order', () => {
   const cache = createFeedCache(2)
@@ -49,4 +49,15 @@ test('refreshes missing, invalid and expired data, but reuses fresh data', () =>
   assert.equal(needsFeedRefresh({ data: { at: 1 } }, 20_002), true)
   assert.equal(needsFeedRefresh({ data: { at: 1 }, error: true }, 2), true)
   assert.equal(needsFeedRefresh({ data: { at: 1 } }, 20_001), false)
+})
+
+test('a cancelled refresh is no longer busy and can reuse its fresh snapshot', () => {
+  const inFlight = { data: { at: 1, rows: [12] }, busy: true, progress: '2/5', error: false }
+  const settled = settleCancelledFeed(inFlight)
+  assert.deepEqual(settled, { data: inFlight.data, busy: false, progress: null, error: false })
+  assert.equal(inFlight.busy, true)
+  assert.equal(needsFeedRefresh(settled, 10_000), false)
+  assert.equal(needsFeedRefresh(settled, 20_002), true)
+  const idle = { busy: false, progress: null, data: inFlight.data }
+  assert.equal(settleCancelledFeed(idle), idle)
 })

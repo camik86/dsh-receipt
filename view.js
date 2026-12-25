@@ -43,7 +43,7 @@ function feed(id,scope){
       if(scope==='session'){timer=setInterval(visible,30000);document.addEventListener('visibilitychange',visible);}
       if(needsFeedRefresh(snapshot,Date.now()))refresh();
     }
-    return ()=>{listeners.delete(f);if(!listeners.size){clearInterval(timer);document.removeEventListener('visibilitychange',visible);active?.abort();active=null;}};
+    return ()=>{listeners.delete(f);if(!listeners.size){clearInterval(timer);document.removeEventListener('visibilitychange',visible);if(active){active.abort();active=null;snapshot=settleCancelledFeed(snapshot);}}};
   }};
   feeds.set(key,entry);
   return entry;

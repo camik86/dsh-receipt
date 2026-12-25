@@ -77,6 +77,13 @@ function createFeedCache(limit = 64) {
   }
 }
 
+/** Clear an in-flight flag after its subscription was cancelled; keep the last snapshot. */
+function settleCancelledFeed(snapshot) {
+  return snapshot?.busy || snapshot?.progress != null
+    ? { ...snapshot, busy: false, progress: null }
+    : snapshot
+}
+
 function needsFeedRefresh(snapshot, now, maxAge = 20_000) {
   return !snapshot?.data || snapshot.error === true || !Number.isFinite(snapshot.data.at)
     || now - snapshot.data.at > maxAge
@@ -127,7 +134,7 @@ function feed(id,scope){
       if(scope==='session'){timer=setInterval(visible,30000);document.addEventListener('visibilitychange',visible);}
       if(needsFeedRefresh(snapshot,Date.now()))refresh();
     }
-    return ()=>{listeners.delete(f);if(!listeners.size){clearInterval(timer);document.removeEventListener('visibilitychange',visible);active?.abort();active=null;}};
+    return ()=>{listeners.delete(f);if(!listeners.size){clearInterval(timer);document.removeEventListener('visibilitychange',visible);if(active){active.abort();active=null;snapshot=settleCancelledFeed(snapshot);}}};
   }};
   feeds.set(key,entry);
   return entry;
