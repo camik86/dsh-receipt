@@ -19,11 +19,14 @@ test('the package manifest declares the installable bundle and public metadata',
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.license, 'MIT');
+  assert.equal(pkg.engines?.dsh, '^0.3.0-rc.5');
   assert.equal(pkg.repository?.url, 'https://github.com/camik86/dsh-receipt.git');
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml');
   assert.deepEqual(pkg.dsh?.client?.inject, ['@deepseek-ai/dsh-client-ui-conversation', '@deepseek-ai/dsh-client-locale']);
   assert.equal(pkg.dsh?.client?.platform, 'web');
   assert.equal(pkg.dsh?.client?.immediately, true);
+  assert.match(text('index.js'), /webServer\.register\(\{[^\n]*auth:\s*'required'/);
+  assert.match(text('index.js'), /peer\?\.principal\?\.kind\s*!==\s*'owner'/);
 });
 
 test('the bundle patch inserts this package and exported files exist', () => {
