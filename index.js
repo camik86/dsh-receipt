@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {makeDefinition,extract} from './fold.js';
 import {select,summarize} from './ledger.js';
 
-export const name='dsh-receipt';
+export const name='dsh-astra-receipt';
 export const inject=['webServer','sessionQuery','sessions','sessionProjections','sessionPersistence'];
 const reply=(obj,status=200)=>Response.json(obj,{status,headers:{'cache-control':'no-store'}});
 
@@ -68,7 +68,7 @@ export async function apply(ctx){
       turns:project?[]:records.get(id).turns, count:records.size,
       children:plans.filter(x=>x.id!==x.root && records.has(x.id)).length});
   }
-  ctx.effect(()=>ctx.webServer.register({kind:'exact',path:'/dsh-receipt/v1',auth:'required',resource:async(request,peer)=>{
+  ctx.effect(()=>ctx.webServer.register({kind:'exact',path:'/dsh-astra-receipt/v1',auth:'required',resource:async(request,peer)=>{
     if(peer?.principal?.kind!=='owner')return reply({},403);
     const result=pending.then(()=>page(request)).catch(()=>reply({},503));pending=result.then(()=>{});return result;
   }}));

@@ -1,6 +1,6 @@
 {
-  "name": "dsh-receipt",
-  "version": "0.1.2",
+  "name": "dsh-astra-receipt",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "会话小票：追踪模型与子代理的 Token 用量，并按本机单价估算费用。",
@@ -39,11 +39,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/camik86/dsh-receipt.git"
+    "url": "https://github.com/camik86/dsh-astra-receipt.git"
   },
-  "homepage": "https://github.com/camik86/dsh-receipt#readme",
+  "homepage": "https://github.com/camik86/dsh-astra-receipt#readme",
   "bugs": {
-    "url": "https://github.com/camik86/dsh-receipt/issues"
+    "url": "https://github.com/camik86/dsh-astra-receipt/issues"
   },
   "keywords": [
     "dsh-plugin",

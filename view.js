@@ -22,7 +22,7 @@ function feed(id,scope){
     try{
       let cursor='';
       do{
-        const res=await fetch('/dsh-receipt/v1?'+new URLSearchParams({id,scope,cursor}),{cache:'no-store',signal:run.signal});
+        const res=await fetch('/dsh-astra-receipt/v1?'+new URLSearchParams({id,scope,cursor}),{cache:'no-store',signal:run.signal});
         if(!res.ok)throw Error('query');
         const x=await res.json();if(active!==run)return;
         cursor=x.cursor;
@@ -159,5 +159,5 @@ const plugin={inject:['slots','locale'],apply(ctx){
   locale=ctx.locale;getSettings();
   function Header({sessionId}){return h(Entry,{key:sessionId,id:sessionId});}
   function Tail({sessionId,seq}){return h(Entry,{key:sessionId+':'+seq,id:sessionId,seq});}
-  for(const [name,component] of [['conversation.session.header.actions',Header],['conversation.chat.turnTail',Tail]])ctx.slots.inject(name,()=>ctx.slots.register({name,id:'dsh-receipt',order:name.endsWith('actions')?1:90},component));
+  for(const [name,component] of [['conversation.session.header.actions',Header],['conversation.chat.turnTail',Tail]])ctx.slots.inject(name,()=>ctx.slots.register({name,id:'dsh-astra-receipt',order:name.endsWith('actions')?1:90},component));
 }};

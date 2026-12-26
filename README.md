@@ -1,10 +1,10 @@
-# 会话小票 · dsh-receipt
+# 会话小票 · dsh-astra-receipt
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）加一张「会话小票」：追踪主代理、子代理和模型的 Token 用量，并按本机单价估算费用。
 
 > 社区插件，不是 DeepSeek 官方产品。
 > **金额是按本机单价估算的参考值，不是官方账单或扣款凭证。**
-> 名称说明：本项目作者为 [camik86](https://github.com/camik86)，与同名项目 `Sevyn-Star/dsh-receipt`（重复请求/重试浪费检测）不是同一个项目；npm 上的同名包也不是本项目，见「安装」。
+> 名称说明：从 v0.2.0 起本项目改名为 `dsh-astra-receipt`，原来的 `dsh-receipt` 不再使用，避免与 `Sevyn-Star/dsh-receipt`（重复请求/重试浪费检测）以及 npm 上的同名包混淆。
 
 ## 功能
 
@@ -17,21 +17,21 @@
 
 ## 安装
 
-本项目从 GitHub 安装，**没有发布到 npm**。npm 上已有另一个项目的同名包 `dsh-receipt`（维护者 `deronendless`），所以不要执行 `dsh plugin add dsh-receipt` 或 `npm install dsh-receipt`，那不是本插件。
+本项目从 GitHub 安装，**没有发布到 npm**。npm 上的 `dsh-receipt` 属于另一个项目，不是本插件；请使用新名字 `dsh-astra-receipt`。
 
 需要 DSH `^0.3.0-rc.5`（在 `0.3.0-rc.5` 上验证）与 `dsh` 命令。该范围由 `package.json` 的 `engines.dsh` 声明；更旧的宿主会拒绝安装，以免缺少主机路由准入。在终端里：
 
 ```bash
-dsh plugin add github:camik86/dsh-receipt
+dsh plugin add github:camik86/dsh-astra-receipt
 ```
 
 指定 profile（示例为当前桌面端使用的 `desktop`）：
 
 ```bash
-dsh plugin --profile desktop add github:camik86/dsh-receipt
+dsh plugin --profile desktop add github:camik86/dsh-astra-receipt
 ```
 
-也可以在 DSH 会话里让代理通过 `plugin_manager` 的 `install_bundle` 安装，目标填 `github:camik86/dsh-receipt`。
+也可以在 DSH 会话里让代理通过 `plugin_manager` 的 `install_bundle` 安装，目标填 `github:camik86/dsh-astra-receipt`。
 
 安装完成后打开会话：顶部操作栏会出现「小票」，带用量的回复末尾会出现「小票 · 估算金额或 Token 数」，点开即可。若入口没有出现，先确认插件已启用，再刷新页面或重开会话。仓库里的 `client.js` 已构建好并包含在包中，安装时不需要额外安装依赖或运行构建脚本。
 
@@ -51,7 +51,7 @@ dsh plugin --profile desktop add github:camik86/dsh-receipt
 ## 隐私与数据来源
 
 - **用量来源**：DSH 会话投影（键 `receiptUsage`）在本机归并 `assistant/attempt` 与 `assistant/message` 的 usage（含流式 usage 回退），以及 `request/header`、`request/context`、`turn/*`、`tool/*`、`llm/retry-*` 等轮次、路由和失败计数所需的事件。投影只保留用量数字、服务商/模型、轮次与步骤序号、工具名/调用 ID、时间和失败计数等统计字段，不保留提示词、回复正文、工具参数或工具结果内容。
-- **本机接口**：浏览器只请求 DSH 自身的同源只读接口 `/dsh-receipt/v1`（显式声明 `auth: 'required'` 使用 DSH 主机路由准入，并在处理函数里只允许 owner；响应 `no-store`），按会话分页读取上述派生统计。插件不向任何外部服务器发送请求，没有统计、遥测或远程字体/图片。
+- **本机接口**：浏览器只请求 DSH 自身的同源只读接口 `/dsh-astra-receipt/v1`（显式声明 `auth: 'required'` 使用 DSH 主机路由准入，并在处理函数里只允许 owner；响应 `no-store`），按会话分页读取上述派生统计。插件不向任何外部服务器发送请求，没有统计、遥测或远程字体/图片。
 - **本机设置**：单价与提醒阈值保存在当前浏览器站点的 `localStorage`，键为 `dsh.receipt.rates.v1`。它们不会写入 DSH 配置或上传，也不会在不同浏览器、设备间同步；清除站点数据后恢复默认值（无自填价目，阈值 USD 3、CNY 20）。内置价目和云舟预设是随代码发布的静态快照，不会联网更新。
 - **剪贴板**：只有点击「复制小票」时才会把当前小票文本写入系统剪贴板。
 - **会话记录**：插件只读原始会话，不修改、不删除；卸载或停用插件不会清除你的会话。

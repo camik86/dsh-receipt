@@ -14,7 +14,7 @@ await apply({sessionProjections:{register:d=>{def=d;return {stateOf:state}}},
   sessionQuery:{listSessions:()=>headers.map(header=>({header})),observeSession:id=>{reads++;return {source:'prepared',revision:1,data:{getState:()=>({value:state(id),meta:{error:false}})},[Symbol.dispose](){released++;}}}},
   sessions:{get:id=>+id.slice(1)<3?id:undefined},sessionPersistence:{stat:()=>({revision:1})},
   webServer:{register:r=>{route=r;return ()=>{};}},effect:fn=>cleanup.push(fn())});
-const base='http://localhost/dsh-receipt/v1', owner={principal:{kind:'owner'}};
+const base='http://localhost/dsh-astra-receipt/v1', owner={principal:{kind:'owner'}};
 assert.equal((await route.resource(new Request(base+'?id=s0&cursor='))).status,403);
 assert.equal((await route.resource(new Request(base+'?id=&cursor='),owner)).status,400);
 assert.equal((await route.resource(new Request(base+'?id=missing&cursor='),owner)).status,404);
